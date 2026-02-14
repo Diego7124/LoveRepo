@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres Ser Mi San Valentín? 💝</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ff9a9e 50%, #fecfef 75%, #ffecd2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #5a3e4b;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Partículas brillantes */
+        .sparkles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #fff 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkleFloat 8s infinite ease-in-out;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { transform: translateY(0) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+        }
+
+        .hearts-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            opacity: 0;
+            animation: floatHeart 8s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 135, 0.5));
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-100vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            text-shadow: 2px 2px 8px rgba(214, 51, 132, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #8b5a6b;
+            font-weight: 600;
+        }
+
+        /* Secciones con glassmorphism rosa */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,192,203,0.4) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 
+                0 8px 32px rgba(214, 51, 132, 0.15),
+                inset 0 0 30px rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: slideInUp 1s ease-out;
+        }
+
+        .glass-card:nth-child(2) { animation-delay: 0.2s; }
+        .glass-card:nth-child(3) { animation-delay: 0.4s; }
+        .glass-card:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contador de tiempo */
+        .time-counter h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            color: #d63384;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .time-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 20px 10px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(255, 154, 158, 0.4);
+        }
+
+        .time-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 154, 158, 0.5);
+        }
+
+        .time-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .time-label {
+            font-size: 0.9em;
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sección de la rosa */
+        .rose-section {
+            text-align: center;
+        }
+
+        .rose-section h2 {
+            font-size: 2em;
+            color: #d63384;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 20px;
+        }
+
+        .rose-quote {
+            font-size: 1.6em;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #8b5a6b;
+            line-height: 1.5;
+        }
+
+        .rose-container {
+            width: 200px;
+            height: 250px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        #roseCanvas {
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 10px 30px rgba(214, 51, 132, 0.3));
+        }
+
+        /* Galería con estilo Pinterest */
+        .gallery-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            color: #d63384;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .photo-card {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .photo-card:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(214, 51, 132, 0.3);
+        }
+
+        .photo-card:nth-child(even):hover {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+        }
+
+        .photo-placeholder span {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .photo-card:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        /* Mensaje especial */
+        .special-message {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 60px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .special-message h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .special-message p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .love-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        .love-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .lily-quote {
+                font-size: 1.8em;
+            }
+
+            .time-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* Modal para vista ampliada */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes de fondo -->
+    <div class="hearts-bg" id="heartsBackground"></div>
+
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <h1>💝 ¿Quieres Ser Mi San Valentín? 💝</h1>
+            <p>Este 14 de Febrero de 2026</p>
+        </div>
+
+        <!-- Contador de tiempo -->
+        <div class="time-counter">
+            <h2>💕 Tiempo Amándote</h2>
+            <div class="time-grid">
+                <div class="time-box">
+                    <span class="time-number" id="days">0</span>
+                    <span class="time-label">Días</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="hours">0</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="minutes">0</span>
+                    <span class="time-label">Minutos</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="seconds">0</span>
+                    <span class="time-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección del lirio -->
+        <div class="lily-section">
+            <div class="lily-quote">
+                "No existe flor más bella<br>que tú, mi amor"
+            </div>
+            <div class="lily-container">
+                <canvas id="lilyCanvas" width="300" height="400"></canvas>
+            </div>
+        </div>
+
+        <!-- Galería de fotos -->
+        <div class="photo-gallery">
+            <h2>� Razones Para Amarte</h2>
+            <div class="gallery-grid">
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <span>�</span>
+                        <p>Tu Sonrisa</p>
+                    </div>
+                    <div class="photo-caption">Me enamora cada día</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <span>💑</span>
+                        <p>Nosotros</p>
+                    </div>
+                    <div class="photo-caption">El mejor equipo</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <span>🌹</span>
+                        <p>Tu Amor</p>
+                    </div>
+                    <div class="photo-caption">Mi mayor tesoro</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <span>💘</span>
+                        <p>Tus Besos</p>
+                    </div>
+                    <div class="photo-caption">Mi medicina favorita</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <span>🎀</span>
+                        <p>Tu Forma de Ser</p>
+                    </div>
+                    <div class="photo-caption">Única y perfecta</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <span>⭐</span>
+                        <p>Tú</p>
+                    </div>
+                    <div class="photo-caption">Mi persona favorita</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje especial -->
+        <div class="special-message">
+            <h2>Mi Pregunta Especial</h2>
+            <p>
+                Desde que llegaste a mi vida, todo ha sido más bonito.
+                Cada momento contigo es un tesoro que guardo en mi corazón.
+            </p>
+            <p>
+                Por eso, en este día tan especial, quiero preguntarte...
+            </p>
+            <p style="font-size: 1.8em; font-weight: bold; color: #ffddee;">
+                ¿Quieres ser mi San Valentín? 💕
+            </p>
+            <button class="love-button" onclick="showLove()" style="font-size: 1.5em; padding: 20px 50px;">💖 ¡SÍ, QUIERO! 💖</button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Con todo mi amor para ti 💝 Feliz San Valentín 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Fecha de inicio de la relación
+        const startDate = new Date('2023-09-10T00:00:00');
+
+        // Actualizar contador cada segundo
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        // Actualizar inmediatamente y cada segundo
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // Animación del lirio
+        const canvas = document.getElementById('lilyCanvas');
+        const ctx = canvas.getContext('2d');
+        let progress = 0;
+
+        function drawLily() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            // Dibujar tallo
+            if (progress > 0.1) {
+                ctx.strokeStyle = '#4a7c59';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(centerX, canvas.height);
+                const stemProgress = Math.min((progress - 0.1) / 0.2, 1);
+                ctx.lineTo(centerX, canvas.height - 200 * stemProgress);
+                ctx.stroke();
+            }
+
+            // Dibujar pétalos
+            if (progress > 0.3) {
+                const petalProgress = (progress - 0.3) / 0.7;
+                ctx.fillStyle = 'rgba(255, 255, 255, ' + petalProgress + ')';
+                ctx.strokeStyle = 'rgba(255, 192, 203, ' + petalProgress + ')';
+                ctx.lineWidth = 2;
+
+                // Pétalos exteriores
+                for (let i = 0; i < 6; i++) {
+                    const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+                    const petalX = centerX + Math.cos(angle) * 60 * petalProgress;
+                    const petalY = centerY - 100 + Math.sin(angle) * 60 * petalProgress;
+
+                    ctx.beginPath();
+                    ctx.ellipse(petalX, petalY, 30 * petalProgress, 50 * petalProgress, angle, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                // Centro del lirio
+                ctx.fillStyle = 'rgba(255, 215, 0, ' + petalProgress + ')';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY - 100, 20 * petalProgress, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Hojas
+            if (progress > 0.5) {
+                const leafProgress = (progress - 0.5) / 0.5;
+                ctx.fillStyle = 'rgba(76, 175, 80, ' + leafProgress + ')';
+                
+                // Hoja izquierda
+                ctx.beginPath();
+                ctx.ellipse(centerX - 40, canvas.height - 100, 30 * leafProgress, 60 * leafProgress, -0.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Hoja derecha
+                ctx.beginPath();
+                ctx.ellipse(centerX + 40, canvas.height - 120, 30 * leafProgress, 60 * leafProgress, 0.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            if (progress < 1) {
+                progress += 0.005;
+                requestAnimationFrame(drawLily);
+            }
+        }
+
+        // Iniciar animación del lirio
+        setTimeout(() => {
+            drawLily();
+        }, 1000);
+
+        // Crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('heartsBackground').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Crear corazones cada 2 segundos
+        setInterval(createHeart, 2000);
+        
+        // Crear algunos iniciales
+        for (let i = 0; i < 5; i++) {
+            createHeart();
+        }
+
+        // Función del botón de amor
+        function showLove() {
+            // Crear explosión de corazones
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+            
+            alert('Sabía que dirías que sí, Nalgona.\n\n¡TE AMO MUCHÍSIMO! ');
+        }
+
+        // Nota sobre cómo editar las fotos
+        console.log('%c💡 INSTRUCCIONES PARA EDITAR LAS FOTOS:', 'font-size: 16px; color: #f5576c; font-weight: bold;');
+        console.log('%cPara agregar tus propias fotos, necesitarás:', 'font-size: 14px; color: #667eea;');
+        console.log('1. Reemplazar los elementos .photo-placeholder con etiquetas <img>');
+        console.log('2. Agregar las rutas de tus fotos en el atributo src');
+        console.log('3. Personalizar los textos de .photo-caption con tus propios recuerdos');
+        console.log('%c❤️ ¡Feliz San Valentín!', 'font-size: 18px; color: #f5576c; font-weight: bold;');
+    </script>
+</body>
+</html>
